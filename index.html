@@ -280,6 +280,27 @@ const menuData = [
   { name: "Roti", hot: 2.0, cold: 2.0, isFood: true, hasRotiPrep: true, hasRotiSpread: true },
   { name: "half boiled egg (2 biji)", hot: 2.8, cold: 2.8, isFood: true, hasEggAddon: true },
   { name: "roti goyang", hot: 4.8, cold: 4.8, isFood: true, image: "assets/roti-goyang.jpg" }
+]},
+
+{ id: "cat4", name: "🥫 Can Drinks", items: [
+  { name: "Cola", hot: 2.60, cold: 2.60, isPackagedDrink: true },
+  { name: "100plus", hot: 2.60, cold: 2.60, isPackagedDrink: true },
+  { name: "Sarsi", hot: 2.60, cold: 2.60, isPackagedDrink: true },
+  { name: "Soda", hot: 2.60, cold: 2.60, isPackagedDrink: true },
+  { name: "F&N oren", hot: 2.60, cold: 2.60, isPackagedDrink: true },
+  { name: "F&N grape", hot: 2.60, cold: 2.60, isPackagedDrink: true },
+  { name: "F&N strawberry", hot: 2.60, cold: 2.60, isPackagedDrink: true },
+  { name: "Chrysanthemum Tea 菊花", hot: 2.60, cold: 2.60, isPackagedDrink: true },
+  { name: "Soybean 豆奶", hot: 2.60, cold: 2.60, isPackagedDrink: true },
+  { name: "Lychee 荔枝", hot: 2.60, cold: 2.60, isPackagedDrink: true },
+  { name: "Grass jelly 仙草", hot: 2.60, cold: 2.60, isPackagedDrink: true },
+  { name: "Justea grape", hot: 2.60, cold: 2.60, isPackagedDrink: true }
+]},
+
+{ id: "cat5", name: "🧃 Packet Drinks", items: [
+  { name: "Milo", hot: 2.20, cold: 2.20, isPackagedDrink: true },
+  { name: "Goodday milk", hot: 2.20, cold: 2.20, isPackagedDrink: true },
+  { name: "Goodday chocolate", hot: 2.20, cold: 2.20, isPackagedDrink: true }
 ]}
 ];
 
@@ -403,8 +424,7 @@ function openOptionModal(item) {
     html += `<img src="${item.image}" style="width: 100%; height: auto; max-height: 200px; object-fit: contain; border-radius: 12px; margin-bottom: 15px;">`;
   }
 
-  if (!isFood && !isWater) {
-    html += `
+if (!isFood && !isWater && !item.isPackagedDrink) {    html += `
       <div class="temp-selector-container">
           <span class="temp-selector-label">1. 温度 Temperature:</span>
           <div class="temp-toggle-grid">
@@ -578,8 +598,7 @@ function updateModalPrice() {
   const qty = parseInt(document.getElementById('modal-qty-val').innerText);
   const total = basePrice * qty;
 
-  const tempBadge = currentModalItem.isFood ? '' : (isIced ? ' (🧊 冰/ICED)' : ' (🔥 热/HOT)');
-  document.getElementById('opt-confirm-btn').innerText = `Add to Order${tempBadge} - RM ${total.toFixed(2)}`;
+const tempBadge = (currentModalItem.isFood || currentModalItem.isPackagedDrink) ? '' : (isIced ? ' (🧊 冰/ICED)' : ' (🔥 热/HOT)');  document.getElementById('opt-confirm-btn').innerText = `Add to Order${tempBadge} - RM ${total.toFixed(2)}`;
   document.getElementById('opt-confirm-btn').onclick = () => {
     hapticFeedback();
     executeAddToCart(currentModalItem, basePrice, isIced);
@@ -588,7 +607,7 @@ function updateModalPrice() {
 
 function executeAddToCart(item, singlePrice, isIced) {
   const qty = parseInt(document.getElementById('modal-qty-val').innerText);
-  const temp = item.isFood ? 'N/A' : (isIced ? 'Cold' : 'Hot');
+  const temp = (item.isFood || item.isPackagedDrink) ? 'N/A' : (isIced ? 'Cold' : 'Hot');  
   const sugar = document.querySelector('#modal-sugar-tags .active')?.innerText || 'N/A';
   const prep = document.querySelector('#modal-prep-tags .active')?.innerText || 'N/A';
 
