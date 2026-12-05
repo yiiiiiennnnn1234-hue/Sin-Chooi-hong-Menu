@@ -17,27 +17,15 @@ header .subtitle { margin: 2px 0 0; font-size: 11px; color: #795548; font-style:
 .table-select { padding: 4px; font-size: 13px; font-weight: bold; color: var(--primary-color); border: 1px solid #BCAAA4; border-radius: 6px; background: white; }
 
 /* 🔍 搜索框样式 */
-.search-container {
-  padding: 10px 15px;
-  background: #fff;
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  border-bottom: 1px solid var(--border-color);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-}
+.search-container { padding: 10px 15px; background: #fff; position: sticky; top: 0; z-index: 60; border-bottom: 1px solid var(--border-color); box-shadow: 0 2px 4px rgba(0,0,0,0.03); }
+.search-input { width: 100%; box-sizing: border-box; padding: 10px 15px; border-radius: 20px; border: 1px solid #D7CCC8; background: #FAF6F0; font-size: 14px; outline: none; }
+.search-input:focus { border-color: var(--primary-color); background: #fff; }
 
-.category-nav {
-  position: sticky;
-  top: 57px;
-  background: white;
-  z-index: 50;
-  display: flex;
-  overflow-x: auto;
-  white-space: nowrap;
-  border-bottom: 1px solid var(--border-color);
-  scroll-behavior: smooth;
-}
+/* 🏷️ 分类与二级筛选 */
+.category-nav { position: sticky; top: 57px; background: white; z-index: 50; display: flex; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid var(--border-color); }
+.category-nav::-webkit-scrollbar { display: none; } 
+.nav-item { padding: 10px 16px; font-size: 13px; font-weight: bold; color: #777; cursor: pointer; flex-shrink: 0; }
+.nav-item.active { color: var(--primary-color); border-bottom: 3px solid var(--primary-color); }
 
 .sub-filter-nav { padding: 8px 15px; display: flex; gap: 8px; overflow-x: auto; background: var(--bg-color); }
 .sub-filter-nav::-webkit-scrollbar { display: none; }
@@ -422,45 +410,12 @@ function filterSubCategory(tag, element) {
   });
 }
 
-
 function scrollToCategory(id, element) {
-  const target = document.getElementById(id);
-  if (!target) return;
-
-  // 计算固定顶部导航的高度
-  const searchBar = document.querySelector('.search-container');
-  const categoryNav = document.querySelector('.category-nav');
-
-  const offset =
-    (searchBar ? searchBar.offsetHeight : 0) +
-    (categoryNav ? categoryNav.offsetHeight : 0) + 10;
-
-  // 平滑跳转到对应分类
-  const targetPosition =
-    target.getBoundingClientRect().top +
-    window.scrollY -
-    offset;
-
-  window.scrollTo({
-    top: targetPosition,
-    behavior: 'smooth'
-  });
-
-  // 更新当前选中的分类
+  const documentElement = document.getElementById(id);
+  documentElement.scrollIntoView({ behavior: 'smooth' });
   const navItems = document.getElementsByClassName('nav-item');
-
-  for (let item of navItems) {
-    item.classList.remove('active');
-  }
-
+  for (let item of navItems) item.classList.remove('active');
   element.classList.add('active');
-
-  // 自动移动顶部分类导航，让当前分类尽量显示在中间
-  element.scrollIntoView({
-    behavior: 'smooth',
-    block: 'nearest',
-    inline: 'center'
-  });
 }
 
 let currentModalItem = null;
