@@ -146,6 +146,29 @@ html, body {
   max-width: 100vw;
   box-sizing: border-box;
 }
+
+/* 固定整个顶部导航 */
+.menu-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: white;
+}
+
+/* 搜索框 */
+.menu-sticky-header .search-container {
+  position: relative;
+  top: auto;
+  z-index: auto;
+}
+
+/* 主分类导航 */
+.menu-sticky-header .category-nav {
+  position: relative;
+  top: auto;
+  z-index: auto;
+}
+
 </style>
 </head>
 <body>
@@ -157,12 +180,22 @@ html, body {
 
 <div class="table-banner" id="table-display">Loading Table...</div>
 
-<!-- 🔍 1. 顶部搜索框 -->
-<div class="search-container">
-  <input type="text" class="search-input" id="search-bar" placeholder="🔍 搜索菜单 / Search menu..." oninput="filterMenu()">
+
+<!-- 固定顶部导航 -->
+<div class="menu-sticky-header">
+
+  <!-- 搜索框 -->
+  <div class="search-container">
+    <input type="text" class="search-input" id="search-bar"
+      placeholder="🔍 搜索菜单 / Search menu..."
+      oninput="filterMenu()">
+  </div>
+
+  <!-- 主分类导航 -->
+  <div class="category-nav" id="category-nav"></div>
+
 </div>
 
-<div class="category-nav" id="category-nav"></div>
 
 <!-- 🏷️ 2. 二级分类筛选 -->
 <div class="sub-filter-nav" id="sub-filter-container">
