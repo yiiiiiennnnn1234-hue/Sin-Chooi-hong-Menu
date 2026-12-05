@@ -146,6 +146,30 @@ html, body {
   max-width: 100vw;
   box-sizing: border-box;
 }
+/* ⬆️ Back to Top Button */
+#backToTop {
+  position: fixed;
+  bottom: 85px;
+  right: 20px;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: #5D4037;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}
+
+#backToTop.show {
+  display: flex;
+}
 </style>
 </head>
 <body>
@@ -770,6 +794,22 @@ window.onload = () => {
   if (typeof checkTable === "function") checkTable(); 
   if (typeof renderMenu === "function") renderMenu(); 
 };
+<!-- Back to Top Button -->
+<button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+  ↑
+</button>
+
+<!-- Back to Top JavaScript -->
+<script>
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function() {
+  if (window.scrollY > 400) {
+    backToTop.classList.add("show");
+  } else {
+    backToTop.classList.remove("show");
+  }
+});
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha1/0.6.0/sha1.min.js"></script>
 </body>
